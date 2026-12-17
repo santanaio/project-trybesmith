@@ -1,76 +1,64 @@
-# Projeto Medieval Store API
+<p align="center">
+  <img src="https://cdn.simpleicons.org/typescript/8B5CF6" width="96" alt="Trybesmith">
+</p>
 
-A Medieval Store API é um projeto desenvolvido em TypeScript que tem como objetivo criar uma loja de itens medievais no formato de uma API. A aplicação utiliza o banco de dados MySQL e implementa as operações básicas de um banco de dados (CRUD - Create, Read, Update e Delete).
+<h1 align="center">Trybesmith</h1>
+
+<p align="center">
+
+![linguagem](https://img.shields.io/badge/linguagem-TypeScript-3178C6?logo=typescript&logoColor=white)
+![stack](https://img.shields.io/badge/stack-Express-000000?logo=express&logoColor=white)
+![stack](https://img.shields.io/badge/stack-MySQL-4479A1?logo=mysql&logoColor=white)
+![status](https://img.shields.io/badge/status-concluído-2EA44F)
+
+</p>
+
+> API de uma loja de itens medievais em TypeScript, com arquitetura em camadas e autenticação JWT.
+
+> [!NOTE]
+> Projeto desenvolvido durante o curso de Desenvolvimento Web da [Trybe](https://www.betrybe.com/). Veja todos os projetos do curso em [trybe-learning](https://github.com/antonioclp/trybe-learning).
 
 ## Funcionalidades
 
-O projeto possui as seguintes funcionalidades:
+- Arquitetura em camadas: Model, Service e Controller
+- CRUD de produtos, usuários e pedidos
+- Login com JSON Web Token
+- Validações com Joi
 
-- Camadas da aplicação: Foram desenvolvidas as camadas Models, Service e Controllers para organizar e separar as responsabilidades da aplicação.
-- Endpoints: Foram criados vários endpoints que permitem a leitura e escrita de dados no banco de dados, seguindo as operações CRUD.
-- Banco de dados MySQL: A aplicação utiliza o MySQL para armazenar os dados dos itens medievais.
+## Tecnologias
 
-## Dependências
+| Camada | Tecnologias |
+| --- | --- |
+| API | Node.js, TypeScript, Express |
+| Banco de dados | MySQL (mysql2) |
+| Segurança | jsonwebtoken, Joi |
 
-O projeto possui as seguintes dependências:
+## Requisitos
 
-```json
-"dependencies": {
-    "dotenv": "10.0.0",
-    "express": "4.17.1",
-    "express-async-errors": "3.1.1",
-    "joi": "17.6.0",
-    "jsonwebtoken": "8.5.1",
-    "mysql2": "2.3.0"
-  }
+- Node.js 16 ou superior
+- Docker e Docker Compose
+
+## Como executar
+
+```bash
+git clone https://github.com/antonioclp/project-trybesmith.git
+cd project-trybesmith
+docker compose up -d
+docker exec -it trybesmith bash
+npm install
+npm run dev
 ```
 
-## DevDependencies
+## Testes
 
-O projeto possui as seguintes dependências de desenvolvimento:
+Os testes precisam do MySQL do `docker compose` em execução:
 
-```json
-"devDependencies": {
-    "@types/express": "4.17.13",
-    "@types/jest": "27.0.2",
-    "@types/jsonwebtoken": "8.5.8",
-    "@types/node": "16.11.31",
-    "@types/supertest": "2.0.11",
-    "@typescript-eslint/eslint-plugin": "5.3.1",
-    "@typescript-eslint/parser": "5.3.1",
-    "eslint": "7.32.0",
-    "eslint-config-airbnb-base": "15.0.0",
-    "eslint-config-airbnb-typescript": "15.0.0",
-    "eslint-plugin-editorconfig": "3.2.0",
-    "eslint-plugin-import": "2.25.3",
-    "eslint-plugin-mocha": "9.0.0",
-    "eslint-plugin-sonarjs": "0.10.0",
-    "jest": "27.3.1",
-    "nodemon": "2.0.14",
-    "supertest": "6.1.6",
-    "ts-jest": "27.0.7",
-    "ts-node-dev": "1.1.8",
-    "typescript": "4.4.3"
-  }
+```bash
+npm test
 ```
 
-## Scripts
+## Autoria
 
-O projeto possui os seguintes scripts:
+Desenvolvido por **Antonio Santana**.
 
-- `start`: Inicia a aplicação.
-- `dev`: Inicia a aplicação em modo de desenvolvimento com o Nodemon.
-- `test`: Executa os testes utilizando o Jest.
-- `posttest`: Executa um script para recriar o banco de dados após os testes.
-- `restore`: Executa um script para recriar o banco de dados.
-
-```json
- "scripts": {
-    "start": "ts-node src/index.ts",
-    "dev": "nodemon --watch \"./src/**\" --ext \"ts,js\" --ignore \"src/**/*.spec.ts,src/**/*.json\" --exec \"ts-node src/index.ts\"",
-    "test": "jest",
-    "posttest": "ts-node tests/recreateDatabase.ts",
-    "restore": "ts-node tests/recreateDatabase.ts",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
-  }
-```
+[LinkedIn](https://www.linkedin.com/in/antoniosgn/) · [GitHub](https://github.com/antonioclp)
